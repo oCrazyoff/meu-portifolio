@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Walysson - Projetos de desenvolvimento web e full-stack.">
+    <meta name="author" content="Walysson">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Portfólio do Walysson">
+    <meta property="og:description" content="Walysson - Projetos de desenvolvimento web e full-stack.">
+    <meta property="og:image" content="https://www.walysson.com.br/img/eu.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="icon" href="/img/icone.png" type="image/png">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JP85XFHNL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+
+        gtag('config', 'G-0JP85XFHNL');
+    </script>
+    <link href="/src/output.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Space+Grotesk:wght@300..700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <title>Walysson | Projeto</title>
+</head>
+
+<body class="bg-fundo text-white">
+
+    <header class="fixed z-500 inset-x-0 top-0 h-15 bg-fundo/80 backdrop-blur-xl border-b border-borda">
+        <div class="interface flex items-center justify-between h-full gap-5">
+
+            <a class="logo" href="/">
+                <span class="marca">W</span>
+                <p>W.Ribeiro<em>/</em>Full Stack</p>
+            </a>
+
+            <a class="btn-contorno !py-2" href="/projetos">
+                <i class="bi bi-arrow-left"></i> <span class="hidden sm:inline">Todos os projetos</span><span class="sm:hidden">Projetos</span>
+            </a>
+        </div>
+    </header>
+
+    <main id="projeto" class="pt-15">
+        <!-- preenchido pelo JS (js/projeto.js) -->
+    </main>
+
+    <footer class="border-t border-borda py-6">
+        <div class="interface flex flex-col md:flex-row items-center justify-between gap-5">
+            <p class="font-jetbrains text-[11px] text-cinza uppercase tracking-widest">© <span id="ano"></span> Walysson Ribeiro Rosa</p>
+            <a class="btn-principal" href="/#contato">Tem um projeto? Fale comigo</a>
+        </div>
+    </footer>
+
+    <script src="/js/projetos.js"></script>
+    <script src="/js/projeto.js"></script>
+    <script>
+        // pegando o ano atual
+        document.getElementById('ano').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

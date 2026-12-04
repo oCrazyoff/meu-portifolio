@@ -91,8 +91,8 @@ const projetosCompletos = [
     {
         id: "lumina",
         titulo: "Lumina",
-        descricao: "Sistema web de recomendação de livros baseado em gêneros literários, desenvolvido como projeto acadêmico utilizando Java e arquitetura MVC.",
-        descricaoLonga: "O Lumina foi desenvolvido como um trabalho acadêmico e representou meu primeiro contato mais aprofundado com desenvolvimento web utilizando Java. O projeto consiste em uma plataforma capaz de recomendar livros de acordo com os gêneros escolhidos pelo usuário, além de permitir o gerenciamento de livros e usuários. Trabalhei no projeto em conjunto com um colega, dividindo ideias, planejamento e desenvolvimento. Durante sua construção, tive contato com conceitos de arquitetura MVC, Servlets, Maven e integração entre aplicação web e banco de dados. Mais do que o sistema final, o projeto foi importante para ampliar minha experiência para além do ecossistema PHP e entender como diferentes tecnologias podem ser utilizadas para resolver problemas semelhantes.",
+        descricao: "Sistema web de recomendação de livros baseado em gêneros literários, feito em Java como projeto acadêmico, com uma versão monolítica em MVC e outra em API REST com JWT.",
+        descricaoLonga: "O Lumina foi desenvolvido como um trabalho acadêmico e representou meu primeiro contato mais aprofundado com desenvolvimento web utilizando Java. O projeto consiste em uma plataforma capaz de recomendar livros de acordo com os gêneros escolhidos pelo usuário, além de permitir o gerenciamento de livros, gêneros e usuários. Trabalhei no projeto em conjunto com um colega, dividindo ideias, planejamento e desenvolvimento. A primeira versão foi construída como uma aplicação monolítica em arquitetura MVC, com Servlets, JSP e JDBC. Depois, reestruturei o sistema em dois projetos separados: uma API REST que concentra as regras de negócio e o acesso ao banco, recebendo e devolvendo JSON, e uma interface em JSP que consome essa API. A autenticação passou a ser feita com tokens JWT, com rotas protegidas por filtro e permissões por perfil, e todo o ambiente (MySQL, back-end, front-end e phpMyAdmin) sobe com Docker Compose. As duas versões continuam disponíveis em branches diferentes do repositório, o que me permitiu comparar na prática as vantagens de cada arquitetura. Mais do que o sistema final, o projeto foi importante para ampliar minha experiência para além do ecossistema PHP e entender como separar responsabilidades entre back-end e front-end.",
         imagens: [
             "/img/projetos/lumina/1.png",
             "/img/projetos/lumina/2.png",
@@ -101,19 +101,26 @@ const projetosCompletos = [
             "/img/projetos/lumina/5.png",
             "/img/projetos/lumina/6.png"
         ],
-        destaque: "em desenvolvimento",
+        destaque: "api rest",
         categoria: "sistema",
         funcao: "Full Stack",
-        status: "Em Desenvolvimento",
+        status: "Finalizado",
         ano: "2026",
-        tags: ["Java", "Maven", "Tailwind CSS", "MySQL", "Servlets"],
+        tags: ["Java", "Servlets", "JSP", "API REST", "JWT", "MySQL", "Docker", "Tailwind CSS"],
         funcionalidades: [
-            "Recomendação baseada em gêneros",
-            "Cadastro de livros e usuários",
-            "Arquitetura MVC",
-            "Integração com banco de dados"
+            "Recomendação baseada nos gêneros favoritos",
+            "Gerenciamento de livros, gêneros e usuários",
+            "API REST com JSON",
+            "Autenticação com JWT e permissões por perfil",
+            "Front-end em JSP consumindo a API",
+            "Dashboard administrativo com gráficos",
+            "Ambiente completo com Docker Compose",
+            "Versão monolítica em MVC"
         ],
-        github: "https://github.com/oCrazyoff/trabalho-mvc-java"
+        repositorios: [
+            { rotulo: "Versão API REST", url: "https://github.com/oCrazyoff/trabalho-mvc-java/tree/api-rest-dev" },
+            { rotulo: "Versão monolítica", url: "https://github.com/oCrazyoff/trabalho-mvc-java" }
+        ]
     },
 
     // planet clicker
@@ -362,7 +369,7 @@ function criarCardProjeto(projeto) {
     const imagens = projeto.imagens || [projeto.img];
 
     return `
-        <div class="card-projeto group cursor-pointer flex flex-col bg-card border border-borda hover:border-principal/60" data-id="${projeto.id}" data-categoria="${projeto.categoria}">
+        <a class="card-projeto group flex flex-col bg-card border border-borda hover:border-principal/60" href="/projeto/?id=${encodeURIComponent(projeto.id)}" data-id="${projeto.id}" data-categoria="${projeto.categoria}">
             <div class="relative h-56 overflow-hidden bg-superficie border-b border-borda">
                 <span class="absolute left-3 top-3 z-10 px-2 py-0.5 bg-principal text-black font-jetbrains text-[11px] font-bold">${numero}</span>
                 <span class="absolute right-3 top-3 z-10 px-2 py-0.5 bg-fundo border border-borda font-jetbrains text-[10px] uppercase tracking-widest">${projeto.categoria}</span>
@@ -383,10 +390,10 @@ function criarCardProjeto(projeto) {
                 </div>
 
                 <p class="flex items-center gap-2 pt-4 border-t border-borda text-principal font-jetbrains text-xs font-bold uppercase tracking-wider group-hover:gap-4">
-                    detalhes <i class="bi bi-arrow-right"></i>
+                    ver projeto <i class="bi bi-arrow-right"></i>
                 </p>
             </div>
-        </div>
+        </a>
     `;
 }
 
@@ -439,313 +446,6 @@ function renderizarCategorias(categoriaInicial) {
 }
 
 // ==========================================
-// MODAL
-// ==========================================
-
-let modalAberto = false;
-let carrosselTimer;
-
-function abrirModal(id) {
-    const projeto = projetosCompletos.find(p => p.id === id);
-    if (!projeto) return;
-
-    const modal = document.getElementById("modal-projeto");
-    const conteudo = document.getElementById("modal-conteudo");
-
-    // Verifica se há um array de imagens, senão usa a imagem única como array
-    const imagens = projeto.imagens || [projeto.img];
-
-    conteudo.innerHTML = `
-        <!-- Carrossel -->
-        <div class="w-full relative overflow-hidden border-b border-borda group select-none touch-pan-y" id="carrossel-container">
-            
-            <!-- Trilha das imagens -->
-            <div class="flex transition-transform duration-300 ease-out cursor-grab active:cursor-grabbing" id="carrossel-track">
-                ${imagens.map(img => `
-                    <img class="w-full h-auto object-cover shrink-0" src="${img}" alt="Print do projeto">
-                `).join("")}
-            </div>
-
-            <!-- Botões de Navegação (só aparecem se tiver mais de 1 imagem) -->
-            ${imagens.length > 1 ? `
-                <button id="btn-prev" class="absolute left-2 top-1/2 -translate-y-1/2 bg-fundo border border-borda text-white w-9 h-9 hover:border-principal hover:text-principal opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
-                    <i class="bi bi-chevron-left"></i>
-                </button>
-                <button id="btn-next" class="absolute right-2 top-1/2 -translate-y-1/2 bg-fundo border border-borda text-white w-9 h-9 hover:border-principal hover:text-principal opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
-                    <i class="bi bi-chevron-right"></i>
-                </button>
-
-                <!-- Paginação (Bolinhas) -->
-                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2" id="carrossel-dots">
-                    ${imagens.map((_, i) => `
-                        <button class="w-5 h-1 transition-colors dot-item ${i === 0 ? 'bg-principal' : 'bg-white/40'}" data-index="${i}"></button>
-                    `).join("")}
-                </div>
-            ` : ''}
-        </div>
-
-        <!-- texto -->
-        <div class="p-5 lg:p-8">
-
-            <!-- Categoria + Ano -->
-            <p class="rotulo">
-                ${projeto.categoria} / ${projeto.ano}
-            </p>
-
-            <!-- Título -->
-            <h2 class="text-4xl lg:text-5xl font-bold uppercase tracking-tight mt-2">${projeto.titulo}</h2>
-
-            <!-- Descrição longa -->
-            <p class="text-white/70 text-base leading-relaxed mt-4">${projeto.descricaoLonga}</p>
-
-            <!-- Info grid: Função | Status | Ano -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 border border-borda mt-8">
-                <div class="flex flex-col gap-1 p-4 lg:p-5">
-                    <span class="text-[10px] uppercase tracking-widest text-cinza font-jetbrains">Função</span>
-                    <span class="text-sm font-bold uppercase font-jetbrains">${projeto.funcao}</span>
-                </div>
-                <div class="flex flex-col gap-1 p-4 lg:p-5 border-y lg:border-x lg:border-y-0 border-borda">
-                    <span class="text-[10px] uppercase tracking-widest text-cinza font-jetbrains">Status</span>
-                    <span class="text-sm font-bold uppercase font-jetbrains">${projeto.status}</span>
-                </div>
-                <div class="flex flex-col gap-1 p-4 lg:p-5">
-                    <span class="text-[10px] uppercase tracking-widest text-cinza font-jetbrains">Ano</span>
-                    <span class="text-sm font-bold uppercase font-jetbrains">${projeto.ano}</span>
-                </div>
-            </div>
-
-            <!-- Funcionalidades -->
-            <div class="mt-8">
-                <h3 class="text-xs uppercase tracking-widest text-cinza font-jetbrains mb-4">Funcionalidades</h3>
-                <ul class="flex flex-col gap-3">
-                    ${projeto.funcionalidades.map(f => `
-                        <li class="flex items-center gap-3">
-                            <span class="w-4 h-0.5 bg-principal shrink-0"></span>
-                            <span class="font-medium">${f}</span>
-                        </li>
-                    `).join("")}
-                </ul>
-            </div>
-
-            <!-- Tags -->
-            <div class="flex flex-wrap gap-2 mt-8">
-                ${projeto.tags.map(tag => `
-                    <span class="tag">${tag}</span>
-                `).join("")}
-            </div>
-
-            <!-- Links -->
-            <div class="flex flex-wrap gap-3 mt-8">
-                ${projeto.deploy ? `
-                    <a class="btn-principal"
-                        href="${projeto.deploy}" target="_blank">
-                        Ver Site <i class="bi bi-arrow-up-right"></i>
-                    </a>
-                ` : ""}
-
-                ${projeto.github ? `
-                    <a class="btn-contorno"
-                        href="${projeto.github}" target="_blank">
-                        Código <i class="bi bi-code-slash"></i>
-                    </a>
-                ` : ""}
-            </div>
-
-        </div>
-    `;
-
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-    document.body.classList.add("overflow-hidden");
-
-    // carrossel
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-    document.body.classList.add("overflow-hidden");
-
-    if (!modalAberto) {
-        history.pushState({ modal: "aberto" }, "", "");
-        modalAberto = true;
-    }
-
-    // CHAME AQUI, depois que o modal já está visível na tela:
-    iniciarCarrossel();
-
-    // insere o estado no histórico ao abrir
-    if (!modalAberto) {
-        history.pushState({ modal: "aberto" }, "", "");
-        modalAberto = true;
-    }
-}
-
-// ==========================================
-// carrossel
-// ==========================================
-function iniciarCarrossel() {
-    const track = document.getElementById("carrossel-track");
-    if (!track) return;
-
-    const slides = Array.from(track.children);
-    if (slides.length <= 1) return; // Não precisa de carrossel para 1 imagem
-
-    const btnPrev = document.getElementById("btn-prev");
-    const btnNext = document.getElementById("btn-next");
-    const dots = Array.from(document.querySelectorAll(".dot-item"));
-
-    let currentIndex = 0;
-    let isDragging = false;
-    let startPos = 0;
-    let currentTranslate = 0;
-    let prevTranslate = 0;
-    let animationID;
-
-    // Garante que o navegador não tente arrastar a imagem como arquivo nativo
-    slides.forEach(img => {
-        img.setAttribute("draggable", "false");
-    });
-
-    // --- LÓGICA DE AUTOPLAY ---
-    function iniciarAutoPlay() {
-        clearInterval(carrosselTimer);
-        carrosselTimer = setInterval(() => {
-            currentIndex = currentIndex < slides.length - 1 ? currentIndex + 1 : 0;
-            setPositionByIndex();
-        }, 3000);
-    }
-
-    // CORRIGIDO: Agora usa a largura de apenas um slide (uma imagem), não do track todo!
-    function setPositionByIndex() {
-        const slideWidth = slides[0].offsetWidth || track.parentElement.offsetWidth;
-        currentTranslate = currentIndex * -slideWidth;
-        prevTranslate = currentTranslate;
-        track.style.transform = `translateX(${currentTranslate}px)`;
-
-        // Esconde ou exibe botões nos limites
-        if (btnPrev && btnNext) {
-            btnPrev.style.display = currentIndex === 0 ? 'none' : 'flex';
-            btnNext.style.display = currentIndex === slides.length - 1 ? 'none' : 'flex';
-        }
-
-        // Atualiza bolinhas (paginação)
-        dots.forEach((dot, i) => {
-            dot.className = `w-5 h-1 transition-colors dot-item ${i === currentIndex ? 'bg-principal' : 'bg-white/40'}`;
-        });
-    }
-
-    // Ações de clique (Reiniciam o autoplay)
-    if (btnPrev) {
-        btnPrev.addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (currentIndex > 0) { currentIndex--; setPositionByIndex(); iniciarAutoPlay(); }
-        });
-    }
-    if (btnNext) {
-        btnNext.addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (currentIndex < slides.length - 1) { currentIndex++; setPositionByIndex(); iniciarAutoPlay(); }
-        });
-    }
-    dots.forEach((dot, i) => dot.addEventListener("click", (e) => {
-        e.stopPropagation();
-        currentIndex = i;
-        setPositionByIndex();
-        iniciarAutoPlay();
-    }));
-
-    // --- LÓGICA DE ARRASTAR (MOUSE E TOUCH) ---
-    track.addEventListener("mousedown", dragStart);
-    track.addEventListener("touchstart", dragStart, { passive: true });
-
-    // Ouvimos no window/document para garantir que o gesto continue mesmo se o usuário tirar o dedo de cima do modal rápido demais
-    window.addEventListener("mouseup", dragEnd);
-    window.addEventListener("touchend", dragEnd);
-    window.addEventListener("mousemove", drag);
-    window.addEventListener("touchmove", drag, { passive: false }); // touchmove precisa capturar precisamente
-
-    function getPositionX(e) {
-        return e.type.includes("mouse") ? e.pageX : e.touches[0].clientX;
-    }
-
-    function dragStart(e) {
-        isDragging = true;
-        clearInterval(carrosselTimer); // Pausa o autoplay
-        startPos = getPositionX(e);
-        animationID = requestAnimationFrame(animation);
-        track.classList.remove("transition-transform", "duration-300");
-    }
-
-    function drag(e) {
-        if (!isDragging) return;
-
-        const currentPosition = getPositionX(e);
-        currentTranslate = prevTranslate + currentPosition - startPos;
-
-        // Evita que o usuário arraste infinitamente para além das pontas (efeito elástico)
-        const slideWidth = slides[0].offsetWidth;
-        const maxTranslate = 0;
-        const minTranslate = (slides.length - 1) * -slideWidth;
-
-        if (currentTranslate > maxTranslate) {
-            currentTranslate = maxTranslate + (currentTranslate - maxTranslate) * 0.3;
-        } else if (currentTranslate < minTranslate) {
-            currentTranslate = minTranslate + (currentTranslate - minTranslate) * 0.3;
-        }
-    }
-
-    function dragEnd() {
-        if (!isDragging) return;
-        isDragging = false;
-        cancelAnimationFrame(animationID);
-        track.classList.add("transition-transform", "duration-300");
-
-        const movedBy = currentTranslate - prevTranslate;
-        const slideWidth = slides[0].offsetWidth;
-
-        // Se o usuário arrastar mais do que 20% da largura da imagem, muda de slide
-        const threshold = slideWidth * 0.2;
-
-        if (movedBy < -threshold && currentIndex < slides.length - 1) {
-            currentIndex += 1;
-        } else if (movedBy > threshold && currentIndex > 0) {
-            currentIndex -= 1;
-        }
-
-        setPositionByIndex();
-        iniciarAutoPlay(); // Retoma o autoplay
-    }
-
-    function animation() {
-        if (isDragging) {
-            track.style.transform = `translateX(${currentTranslate}px)`;
-            requestAnimationFrame(animation);
-        }
-    }
-
-    // Ajusta o carrossel em redimensionamentos de tela
-    window.addEventListener('resize', setPositionByIndex);
-
-    // Inicialização
-    setPositionByIndex();
-    iniciarAutoPlay();
-}
-
-function fecharModal(veioDoPopState = false) {
-    const modal = document.getElementById("modal-projeto");
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-    document.body.classList.remove("overflow-hidden");
-
-    clearInterval(carrosselTimer); // parar o timer rodando no fundo
-
-    if (modalAberto) {
-        modalAberto = false;
-        if (!veioDoPopState) {
-            history.back();
-        }
-    }
-}
-
-// ==========================================
 // INICIALIZAÇÃO (só na página /projetos)
 // ==========================================
 
@@ -757,29 +457,4 @@ if (containerProjetos) {
     // Renderizar botões e projetos na carga inicial
     renderizarCategorias(categoriaInicial);
     renderizarProjetos(categoriaInicial);
-
-    // Clique nos cards → abre o modal (delegação de eventos)
-    containerProjetos.addEventListener("click", (e) => {
-        const card = e.target.closest("[data-id]");
-        if (card) abrirModal(card.dataset.id);
-    });
-
-    // Fechar modal ao clicar no fundo escuro
-    document.getElementById("modal-projeto").addEventListener("click", (e) => {
-        if (e.target.id === "modal-projeto") fecharModal();
-    });
-
-    // Fechar com ESC
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") fecharModal();
-    });
-
-    // fechar com o botão voltar
-    window.addEventListener("popstate", () => {
-        const modal = document.getElementById("modal-projeto");
-        if (!modal.classList.contains("hidden")) {
-            // Passa "true" para não executar o history.back() novamente
-            fecharModal(true);
-        }
-    });
 }
