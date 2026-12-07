@@ -63,7 +63,7 @@ const projetosCompletos = [
         id: "cantina",
         titulo: "Cantina da ETEC",
         descricao: "Sistema de PDV desenvolvido sob medida para uma cantina escolar, com vendas rápidas, controle de estoque e painel administrativo.",
-        descricaoLonga: "A Cantina da ETEC surgiu de uma necessidade real. Eu e um amigo percebemos que a cantina da escola precisava de uma solução própria para agilizar as vendas e facilitar o controle dos produtos. A partir disso, decidimos transformar o problema em um projeto real e desenvolvemos um sistema sob medida para a rotina da cantina. O sistema foi pensado para que as vendas pudessem ser registradas rapidamente durante os horários de maior movimento, enquanto o painel administrativo permite acompanhar produtos, estoque e vendas. O projeto também marcou uma evolução importante na minha experiência profissional, pois deixou de ser apenas um projeto de estudo e passou a ser um sistema utilizado por um cliente real em produção.",
+        descricaoLonga: "A Cantina da ETEC surgiu de uma necessidade real: agilizar as vendas e facilitar o controle de produtos de uma cantina escolar. Desenvolvido em parceria com um amigo, o sistema conta com PDV e painel administrativo para gerenciar produtos, estoque e vendas. Foi uma experiência importante de desenvolvimento de uma solução sob medida para um cliente real, atualmente em produção.",
         imagens: [
             "/img/projetos/cantina/1.png",
             "/img/projetos/cantina/2.png",
@@ -92,7 +92,7 @@ const projetosCompletos = [
         id: "lumina",
         titulo: "Lumina",
         descricao: "Sistema web de recomendação de livros baseado em gêneros literários, feito em Java como projeto acadêmico, com uma versão monolítica em MVC e outra em API REST com JWT.",
-        descricaoLonga: "O Lumina foi desenvolvido como um trabalho acadêmico e representou meu primeiro contato mais aprofundado com desenvolvimento web utilizando Java. O projeto consiste em uma plataforma capaz de recomendar livros de acordo com os gêneros escolhidos pelo usuário, além de permitir o gerenciamento de livros, gêneros e usuários. Trabalhei no projeto em conjunto com um colega, dividindo ideias, planejamento e desenvolvimento. A primeira versão foi construída como uma aplicação monolítica em arquitetura MVC, com Servlets, JSP e JDBC. Depois, reestruturei o sistema em dois projetos separados: uma API REST que concentra as regras de negócio e o acesso ao banco, recebendo e devolvendo JSON, e uma interface em JSP que consome essa API. A autenticação passou a ser feita com tokens JWT, com rotas protegidas por filtro e permissões por perfil, e todo o ambiente (MySQL, back-end, front-end e phpMyAdmin) sobe com Docker Compose. As duas versões continuam disponíveis em branches diferentes do repositório, o que me permitiu comparar na prática as vantagens de cada arquitetura. Mais do que o sistema final, o projeto foi importante para ampliar minha experiência para além do ecossistema PHP e entender como separar responsabilidades entre back-end e front-end.",
+        descricaoLonga: "O Lumina foi um projeto acadêmico em Java para recomendar livros conforme os gêneros escolhidos pelos usuários. Desenvolvido inicialmente em arquitetura MVC, posteriormente ganhou uma versão com API REST, autenticação JWT e front-end separado. Também implementei permissões por perfil e Docker Compose, ampliando minha experiência com diferentes arquiteturas e tecnologias.",
         imagens: [
             "/img/projetos/lumina/1.png",
             "/img/projetos/lumina/2.png",
@@ -128,7 +128,7 @@ const projetosCompletos = [
         id: "planet-clicker",
         titulo: "Planet Clicker",
         descricao: "Jogo incremental desenvolvido em JavaScript puro, com progressão por planetas, upgrades e sistema de salvamento local.",
-        descricaoLonga: "O Planet Clicker foi um dos primeiros projetos em que me propus a estudar JavaScript de forma mais profunda. Sempre gostei de jogos incrementais e decidi transformar esse interesse em um projeto próprio para entender como criar lógica de progressão, interações e sistemas de recompensa diretamente no navegador. O jogo utiliza JavaScript puro para controlar toda a lógica, desde os cliques e upgrades até a progressão entre planetas. Mesmo sendo um projeto relativamente simples, ele foi importante para desenvolver minha capacidade de estruturar lógica no front-end e entender melhor a manipulação do DOM e o armazenamento de dados no navegador. Até hoje volto ao projeto ocasionalmente para implementar pequenas melhorias e experimentar novas ideias.",
+        descricaoLonga: "O Planet Clicker foi desenvolvido para aprofundar meus conhecimentos em JavaScript. Inspirado em jogos incrementais, o projeto trabalha lógica de progressão, upgrades e recompensas diretamente no navegador, utilizando JavaScript puro e salvamento local. Foi importante para praticar manipulação do DOM e organização da lógica no front-end.",
         imagens: [
             "/img/projetos/planet/1.png",
             "/img/projetos/planet/2.png",
@@ -155,7 +155,7 @@ const projetosCompletos = [
         id: "sgac",
         titulo: "SGAC",
         descricao: "Plataforma para gerenciamento de voluntários, eventos e doações, desenvolvida em equipe como projeto acadêmico.",
-        descricaoLonga: "O SGAC foi desenvolvido em equipe durante a faculdade para um projeto do ENTEC. A proposta era criar uma plataforma capaz de centralizar o gerenciamento de voluntários, eventos e doações de iniciativas comunitárias. Participei diretamente da programação junto com outros três integrantes, enquanto os demais membros da equipe ficaram responsáveis por planejamento, documentação e apresentação. Trabalhar em um projeto com várias pessoas foi uma experiência importante para entender melhor divisão de responsabilidades, desenvolvimento colaborativo e organização de um sistema maior. O projeto também me ajudou a perceber a importância de transformar requisitos abstratos em funcionalidades concretas e de manter o código organizado mesmo quando várias pessoas estão trabalhando na mesma aplicação.",
+        descricaoLonga: "O SGAC foi desenvolvido em equipe durante um projeto acadêmico do ENTEC. A plataforma centraliza o gerenciamento de voluntários, eventos e doações de iniciativas comunitárias. Participei diretamente da programação com outros três integrantes, adquirindo experiência em desenvolvimento colaborativo, divisão de responsabilidades e organização de sistemas.",
         imagens: [
             "/img/projetos/sgac/1.webp",
             "/img/projetos/sgac/2.webp",
@@ -183,7 +183,7 @@ const projetosCompletos = [
         id: "isainfo",
         titulo: "IsaInfo",
         descricao: "Site institucional desenvolvido em equipe para uma provedora de internet, com foco na divulgação dos serviços e no contato direto com clientes pelo WhatsApp.",
-        descricaoLonga: "O IsaInfo foi desenvolvido em 2025 em parceria com um amigo, a partir de uma oportunidade real de negócio. Um proprietário de uma provedora de internet da nossa cidade precisava de um site para divulgar seus serviços e facilitar o contato com potenciais clientes, mas os orçamentos que havia recebido estavam acima do que pretendia investir. Vimos nessa oportunidade a possibilidade de oferecer uma solução mais acessível, conquistar nosso primeiro cliente nesse tipo de projeto e adquirir experiência prática com um trabalho real. Com base nas referências fornecidas pelo cliente, desenvolvemos o site de acordo com suas necessidades, priorizando a apresentação dos serviços e o direcionamento dos visitantes para o WhatsApp da empresa. Após a conclusão, o próprio cliente ficou responsável pela hospedagem em seu servidor. Esse projeto foi uma experiência importante para entender como transformar as necessidades de um cliente em uma solução funcional, trabalhar em parceria e entregar um produto que atendesse a um objetivo comercial concreto.",
+        descricaoLonga: "O IsaInfo foi desenvolvido em parceria com um amigo para uma provedora de internet da nossa cidade. O objetivo era criar um site institucional acessível para divulgar os serviços e facilitar o contato de clientes pelo WhatsApp. O projeto proporcionou experiência com atendimento às necessidades de um cliente real e entrega de uma solução com objetivo comercial.",
         imagens: [
             "/img/projetos/isainfo/1.png",
             "/img/projetos/isainfo/2.png",
@@ -211,7 +211,7 @@ const projetosCompletos = [
         id: "homelab",
         titulo: "Homelab ZimaOS",
         descricao: "Servidor doméstico baseado em ZimaOS para hospedar serviços, aplicações, armazenamento e automações em uma infraestrutura própria.",
-        descricaoLonga: "Meu homelab começou como uma forma de reaproveitar um notebook antigo e acabou se tornando uma infraestrutura própria para executar diversos projetos e serviços. Utilizo o ZimaOS como base para administrar containers, armazenamento e aplicações, transformando o equipamento em um pequeno servidor doméstico. Nele mantenho serviços como automações, armazenamento de arquivos, gerenciamento de mídia, servidores de jogos e outras aplicações que utilizo no meu dia a dia. A experiência também me levou a estudar conceitos que normalmente não aparecem tanto no desenvolvimento web tradicional, como Docker, redes, DNS, volumes, permissões, portas, gerenciamento de recursos e acesso remoto com Tailscale. O homelab funciona, na prática, como um ambiente pessoal onde posso testar tecnologias, hospedar projetos e aprender sobre infraestrutura enquanto resolvo problemas reais.",
+        descricaoLonga: "Meu homelab começou com o reaproveitamento de um notebook antigo e evoluiu para uma infraestrutura própria baseada em ZimaOS. Utilizo Docker para hospedar aplicações, automações, armazenamento, serviços de mídia e servidores de jogos. O projeto me permite praticar Linux, redes, DNS, containers, gerenciamento de recursos e acesso remoto.",
         imagens: [
             "/img/projetos/homelab/1.jpg",
             "/img/projetos/homelab/2.png",
@@ -239,7 +239,7 @@ const projetosCompletos = [
         id: "n8n-ai",
         titulo: "Bot de IA com n8n",
         descricao: "Assistente pessoal baseado em Inteligência Artificial, desenvolvido com n8n para automatizar tarefas e interagir por diferentes canais.",
-        descricaoLonga: "Este projeto nasceu da ideia de criar um assistente pessoal capaz de fazer mais do que simplesmente responder mensagens. Utilizando o n8n como plataforma de automação, desenvolvi uma estrutura que conecta modelos de Inteligência Artificial a diferentes serviços e canais de comunicação como o Telegram. O bot consegue interpretar mensagens, manter contexto das conversas, utilizar memórias e executar ferramentas para realizar diferentes tarefas. A arquitetura também foi pensada para permitir a troca de modelos de IA conforme a necessidade, utilizando APIs e provedores como o OpenRouter. Durante o desenvolvimento, passei a trabalhar com conceitos de agentes, memória, contexto, automação de workflows, integração de APIs e processamento de mensagens. O projeto continua evoluindo conforme novas ideias e necessidades aparecem, funcionando também como meu laboratório pessoal para experimentar aplicações práticas de IA.",
+        descricaoLonga: "Desenvolvi um assistente pessoal utilizando n8n e modelos de Inteligência Artificial, integrado a canais como o Telegram. O bot consegue interpretar mensagens, manter contexto, utilizar memórias e executar ferramentas para automatizar tarefas. O projeto também funciona como laboratório para explorar agentes, APIs, workflows e diferentes provedores de IA.",
         imagens: [
             "/img/projetos/n8n/1.jpg",
             "/img/projetos/n8n/2.png",
@@ -267,7 +267,7 @@ const projetosCompletos = [
         id: "immich",
         titulo: "Google Photos Caseiro (Immich)",
         descricao: "Sistema pessoal de armazenamento e organização de fotos e vídeos, hospedado localmente para centralizar as mídias da família.",
-        descricaoLonga: "O Immich faz parte da minha infraestrutura pessoal e foi implementado para resolver um problema bastante comum: a grande quantidade de fotos e vídeos espalhados entre diferentes celulares e serviços de nuvem. Utilizando o Immich hospedado no meu próprio servidor, centralizei as mídias da minha família em um único ambiente, com acesso remoto e recursos de organização semelhantes aos encontrados em serviços como o Google Fotos. A solução me permitiu ter maior controle sobre os arquivos e sobre onde eles ficam armazenados, além de utilizar recursos de reconhecimento e organização de mídia. A implementação também envolveu configuração de armazenamento, containers Docker, permissões, rede e acesso remoto. Mais do que simplesmente instalar uma aplicação, o projeto me ensinou sobre a responsabilidade de manter dados pessoais em uma infraestrutura própria e sobre a importância de pensar em armazenamento, disponibilidade e backups.",
+        descricaoLonga: "Implementei o Immich no meu servidor para centralizar fotos e vídeos da família, criando uma alternativa própria ao Google Fotos. A solução oferece organização de mídias, reconhecimento, busca e acesso remoto. Sua configuração envolveu Docker, armazenamento, permissões, rede e backups, proporcionando experiência com hospedagem e administração de dados em infraestrutura própria.",
         imagens: [
             "/img/projetos/immich/1.jpg",
             "/img/projetos/immich/2.png",
@@ -295,7 +295,7 @@ const projetosCompletos = [
         id: "adguard",
         titulo: "Bloqueador de anúncios AdGuard",
         descricao: "Servidor DNS próprio com AdGuard Home que bloqueia anúncios e rastreadores em todos os dispositivos conectados ao Wi-Fi de casa, sem instalar nada neles.",
-        descricaoLonga: "O AdGuard Home faz parte da minha infraestrutura pessoal e foi implementado para bloquear anúncios e rastreadores em toda a rede da minha casa, e não apenas em um navegador ou aparelho. Ele roda em containers Docker no meu próprio servidor e funciona como servidor DNS da rede: configurei o modem para distribuir o IP do servidor como DNS via DHCP, então qualquer dispositivo que se conecta ao Wi-Fi (celulares, TVs, notebooks, videogames) passa a ter o bloqueio automaticamente, sem precisar de extensão ou configuração individual. A solução me deu mais controle e visibilidade sobre o que a rede consulta, com estatísticas e logs de requisições, além de deixar a navegação mais limpa e rápida. A implementação envolveu configuração de containers, rede, DNS e DHCP no modem, listas de bloqueio e regras de filtragem. Mais do que instalar uma ferramenta, o projeto me ensinou como o DNS funciona na prática e a importância de pensar na disponibilidade do serviço, já que, se o servidor cair, toda a rede fica sem resolução de nomes.",
+        descricaoLonga: "Configurei o AdGuard Home no meu servidor para bloquear anúncios e rastreadores em toda a rede doméstica. Funcionando como servidor DNS, ele aplica os filtros automaticamente em celulares, TVs, computadores e outros dispositivos conectados ao Wi-Fi, sem precisar instalar nada individualmente. O projeto envolveu Docker, DNS, DHCP e gerenciamento de regras de filtragem.",
         imagens: [
             "/img/projetos/adguard/1.png",
             "/img/projetos/adguard/2.png",
@@ -323,7 +323,7 @@ const projetosCompletos = [
         id: "minecraft",
         titulo: "Servidor de Minecraft",
         descricao: "Servidor de Minecraft Java com Fabric hospedado em casa, onde amigos de Java e Bedrock jogam juntos, com whitelist e backups automáticos feitos pelo n8n.",
-        descricaoLonga: "O servidor de Minecraft nasceu como um projeto para jogar com meus amigos em um mundo só nosso, com controle total sobre mods, regras e acessos. Ele roda em Docker (imagem itzg com Fabric) em um notebook antigo, no ZimaOS, e por isso precisei instalar mais um pente de memória de 4 gigas e usar mods de otimização, limitar a distância de renderização e ajustar memória e CPU para ter um jogo estável em um hardware modesto. Para quem joga de longe, usei o playit.gg para criar um túnel e liberar o acesso dos amigos sem expor o IP da minha casa. Com o Geyser e o Floodgate, jogadores de Bedrock também entram no mesmo servidor Java. Também usei mods como Voxy e LOD Server Support para o mundo carregar mais longe, além do SkinRestorer para as skins. Automatizei a administração com o n8n: um backup diário do mundo, que mantém os 7 mais recentes, e um fluxo de restauração do último backup. Esse backup se mostrou necessário quando o servidor sofreu um griefing e perdi parte do mundo, então a whitelist, que também controlo por um workflow do n8n, passou a ser tratada com mais cuidado. O projeto me ensinou sobre otimização de recursos, redes e tunelamento, automação e a importância de ter backups testados.",
+        descricaoLonga: "Hospedo um servidor Minecraft Java com Fabric no meu homelab, permitindo que amigos de Java e Bedrock joguem juntos com Geyser e Floodgate. Utilizo playit.gg para acesso externo e mods de otimização para manter o desempenho em hardware modesto. Também automatizei backups, restauração e gerenciamento da whitelist com n8n, colocando em prática conhecimentos de infraestrutura, redes e automação.",
         imagens: [
             "/img/projetos/minecraft/1.webp",
             "/img/projetos/minecraft/2.png",
