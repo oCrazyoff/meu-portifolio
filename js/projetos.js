@@ -123,6 +123,40 @@ const projetosCompletos = [
         ]
     },
 
+    // tcc - adoção de pets
+    {
+        id: "tcc",
+        titulo: "TCC - Mais Patinhas",
+        descricao: "Plataforma de adoção de pets desenvolvida em equipe como TCC, com API REST em Laravel, front-end em React e back-end e front-end separados com Docker.",
+        descricaoLonga: "O Mais Patinhas é o meu Trabalho de Conclusão de Curso em Sistemas de Informação, desenvolvido em equipe com mais dois integrantes. A plataforma conecta pessoas que querem adotar, doar ou reencontrar pets: é possível publicar animais para doação, registrar pets perdidos ou encontrados com busca por região e conversar em tempo real pelo chat. Todas as publicações passam pela validação de um administrador, e apenas as aprovadas ficam visíveis ao público. O sistema é uma API REST em Laravel com autenticação via Sanctum, consumida por uma SPA em React, e todo o ambiente (API, front-end, banco MySQL e servidor de WebSocket) roda em containers com Docker Compose. Minha atuação foi no back-end: ajudei a estruturar e desenvolver diversas rotas da API, configurei o ambiente com Docker e participei da documentação. O projeto me deu experiência com Laravel, arquitetura desacoplada e trabalho em equipe com divisão clara de responsabilidades.",
+        imagens: [
+            "/img/projetos/tcc/1.png",
+            "/img/projetos/tcc/2.png",
+            "/img/projetos/tcc/3.png",
+            "/img/projetos/tcc/4.png"
+        ],
+        destaque: "tcc",
+        categoria: "sistema",
+        funcao: "Back-end",
+        status: "Finalizado",
+        ano: "2026",
+        tags: ["Laravel", "PHP", "API REST", "Sanctum", "React", "MySQL", "Docker"],
+        funcionalidades: [
+            "Adoção e doação de pets",
+            "Registro de pets perdidos e encontrados com busca por região",
+            "Chat em tempo real com WebSocket (Laravel Reverb)",
+            "Moderação: admin aprova cada publicação antes de ir ao público",
+            "Perfil com estatísticas (pets adotados, doados, encontrados)",
+            "Avaliação pós-adoção",
+            "Favoritar, pausar e renovar anúncios",
+            "Autenticação com Sanctum e verificação de e-mail",
+            "Upload de fotos dos pets e avatar",
+            "Ambiente completo com Docker Compose (API, front, MySQL e WebSocket)",
+            "Documentação do projeto e coleção no Postman"
+        ],
+        github: "https://github.com/RuanParreira/maispatinhas-tcc"
+    },
+
     // planet clicker
     {
         id: "planet-clicker",
