@@ -116,27 +116,65 @@ const projetosCompletos = [
         github: "https://github.com/oCrazyoff/trabalho-mvc-java"
     },
 
+    // taco torto
+    {
+        id: "taco-torto",
+        titulo: "Taco Torto",
+        descricao: "Jogo de sinuca 3D roguelike com cartas que mudam as regras da mesa, modo história e partidas online entre navegador e Android.",
+        descricaoLonga: "O Taco Torto mistura sinuca com cartas que bagunçam a partida: cada jogador monta um deck de 5 ou 6 cartas, ganha giz encaçapando bolas e gasta esse giz para se ajudar ou atrapalhar o adversário. São 31 cartas e 6 poderes, além de bolas especiais que congelam o pano ou fazem a mesa inteira tombar. Dá para jogar o modo história, que começa em um boteco e passa por adversários com taco, mesa e poder próprios, enfrentar bots em 1v1, 2v2 ou campeonato, e criar salas online com código ou link de convite. O jogo é feito na Godot com GDScript e usa uma física 2D própria, separada da parte visual em 3D. O online funciona por WebSocket, com um servidor de salas na Cloudflare, e a mesma sala aceita quem está no navegador e quem está no aplicativo Android. Cada versão é gerada e publicada automaticamente pelo GitHub Actions. O projeto segue em desenvolvimento, rumo à versão 1.0.",
+        imagens: [
+            "/img/projetos/taco-torto/1.webp",
+            "/img/projetos/taco-torto/2.webp",
+            "/img/projetos/taco-torto/3.webp",
+            "/img/projetos/taco-torto/4.webp",
+            "/img/projetos/taco-torto/5.webp",
+            "/img/projetos/taco-torto/6.webp",
+        ],
+        destaque: "no ar",
+        categoria: "jogo",
+        funcao: "Desenvolvedor de Jogos",
+        status: "Em Desenvolvimento",
+        ano: "2026",
+        tags: ["Godot", "GDScript", "WebSocket", "Cloudflare Workers", "GitHub Actions"],
+        funcionalidades: [
+            "31 cartas e 6 poderes que mudam a partida",
+            "Modo história com adversários e chefes",
+            "Salas online 1v1 e 2v2 por código ou link",
+            "Torneios de 4 ou 8 jogadores",
+            "Partidas contra bots",
+            "Personalização de personagem, taco e mesa",
+            "Versões para navegador e Android"
+        ],
+        github: "https://github.com/oCrazyoff/baianinho",
+        deploy: "https://ocrazyoff.github.io/baianinho/"
+    },
+
     // planet clicker
     {
         id: "planet-clicker",
         titulo: "Planet Clicker",
-        descricao: "Jogo incremental desenvolvido em JavaScript puro, com progressão por planetas, upgrades e sistema de salvamento local.",
-        descricaoLonga: "O Planet Clicker foi um dos primeiros projetos em que me propus a estudar JavaScript de forma mais profunda. Sempre gostei de jogos incrementais e decidi transformar esse interesse em um projeto próprio para entender como criar lógica de progressão, interações e sistemas de recompensa diretamente no navegador. O jogo utiliza JavaScript puro para controlar toda a lógica, desde os cliques e upgrades até a progressão entre planetas. Mesmo sendo um projeto relativamente simples, ele foi importante para desenvolver minha capacidade de estruturar lógica no front-end e entender melhor a manipulação do DOM e o armazenamento de dados no navegador. Até hoje volto ao projeto ocasionalmente para implementar pequenas melhorias e experimentar novas ideias.",
+        descricao: "Jogo incremental espacial com 10 planetas, itens que orbitam o planeta, eventos aleatórios e uma árvore de melhorias permanentes dentro de um buraco negro.",
+        descricaoLonga: "O Planet Clicker nasceu como um dos primeiros projetos em que me propus a estudar JavaScript mais a fundo, feito com HTML, CSS e JavaScript puro. Em dezembro de 2026 o jogo foi refeito do zero, com TypeScript, Svelte 5 na interface e PixiJS no planeta, nas partículas e nos efeitos. Agora cada item comprado aparece em volta do planeta, e a jornada passa por 10 mundos, cada um com visual e bônus próprios. A partir do quinto planeta dá para romper a singularidade e entrar no buraco negro, onde fica o Horizonte, uma árvore de 27 melhorias que continuam valendo nas próximas partidas. No caminho aparecem OVNIs, chuvas de meteoros, constelações para ligar e auroras. Os sons são gerados na hora pelo navegador, sem arquivos de áudio, e o ritmo do jogo foi ajustado com um simulador para durar cerca de 10 horas. O projeto tem testes automatizados da economia, uma versão de teste separada e publicação automática no GitHub Pages.",
         imagens: [
-            "/img/projetos/planet/1.png",
-            "/img/projetos/planet/2.png",
-            "/img/projetos/planet/3.png",
+            "/img/projetos/planet/1.webp",
+            "/img/projetos/planet/2.webp",
+            "/img/projetos/planet/3.webp",
+            "/img/projetos/planet/4.webp",
+            "/img/projetos/planet/5.webp",
         ],
         destaque: "no ar",
         categoria: "jogo",
         funcao: "Front-end",
         status: "Em Desenvolvimento",
         ano: "2024",
-        tags: ["HTML", "CSS", "JavaScript"],
+        tags: ["TypeScript", "Svelte", "PixiJS", "GSAP", "Vite"],
         funcionalidades: [
-            "Sistema de cliques progressivo",
-            "Upgrades e power-ups",
-            "Progressão por planetas",
+            "10 planetas com visual e bônus próprios",
+            "10 itens que aparecem em volta do planeta",
+            "62 upgrades e 69 conquistas",
+            "Prestígio com árvore de melhorias permanentes",
+            "Eventos: OVNIs, meteoros, constelações e auroras",
+            "Interface adaptada para celular",
             "Salvamento local"
         ],
         github: "https://github.com/oCrazyoff/planet-clicker",
