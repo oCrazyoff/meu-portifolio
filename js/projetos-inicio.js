@@ -10,9 +10,10 @@ idsDestaque.forEach(id => {
     // número fixo do projeto na lista completa
     const numero = String(projetosCompletos.indexOf(projeto) + 1).padStart(2, "0");
 
-    const card = document.createElement("div");
+    const card = document.createElement("a");
 
     card.className = "group flex flex-col bg-card border border-borda hover:border-principal/60";
+    card.href = `/projeto/?id=${encodeURIComponent(projeto.id)}`;
 
     card.innerHTML = `
         <div class="relative h-56 overflow-hidden bg-superficie border-b border-borda">
@@ -26,7 +27,10 @@ idsDestaque.forEach(id => {
         </div>
 
         <div class="flex flex-col gap-4 flex-1 p-5">
-            <h3 class="text-xl font-bold uppercase tracking-tight">${projeto.titulo}</h3>
+            <div class="flex items-baseline justify-between gap-3">
+                <h3 class="text-xl font-bold uppercase tracking-tight">${projeto.titulo}</h3>
+                <span class="text-xs text-cinza font-jetbrains">${projeto.ano}</span>
+            </div>
 
             <p class="text-sm text-white/60 leading-relaxed">${projeto.descricao}</p>
 
@@ -34,19 +38,9 @@ idsDestaque.forEach(id => {
                 ${projeto.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}
             </div>
 
-            <div class="flex flex-wrap gap-5 pt-4 border-t border-borda font-jetbrains text-xs font-bold uppercase tracking-wider text-principal">
-                ${projeto.deploy ? `
-                <a class="flex items-center gap-2 hover:gap-4" href="${projeto.deploy}" target="_blank">Ver site <i class="bi bi-arrow-up-right"></i></a>
-                ` : ""}
-
-                ${projeto.github ? `
-                <a class="flex items-center gap-2 hover:gap-4" href="${projeto.github}" target="_blank">Código <i class="bi bi-code-slash"></i></a>
-                ` : ""}
-
-                ${!projeto.deploy && !projeto.github ? `
-                <a class="flex items-center gap-2 hover:gap-4" href="/projetos">Saber mais <i class="bi bi-arrow-right"></i></a>
-                ` : ""}
-            </div>
+            <p class="flex items-center gap-2 pt-4 border-t border-borda text-principal font-jetbrains text-xs font-bold uppercase tracking-wider group-hover:gap-4">
+                Ver projeto <i class="bi bi-arrow-right"></i>
+            </p>
         </div>
     `;
 
